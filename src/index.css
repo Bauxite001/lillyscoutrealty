@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-forest: #0F3D2E;
+  --color-forest-dark: #0a2a1f;
+  --color-forest-light: #174d3a;
+  --color-gold: #C8A25C;
+  --color-gold-light: #d4b57a;
+  --color-offwhite: #F8F7F4;
+  --color-charcoal: #1E1E1E;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #F8F7F4;
+  color: #1E1E1E;
+}
+
+.font-serif { font-family: 'Playfair Display', Georgia, serif; }
+.font-sans { font-family: 'Inter', system-ui, sans-serif; }
+
+/* hide scrollbar while functional */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C8A25C40; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #C8A25C; }
+
+/* Hero image carousel fade */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero-slide { animation: fadeIn 1s ease-in-out; }
+
+/* WhatsApp pulse */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.wa-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: #25D366;
+  animation: pulse-ring 2s ease-out infinite;
+  z-index: -1;
+}
+
+/* Modal slide-up for mobile */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.slide-up { animation: slideUp 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* Smooth modal backdrop */
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-bg { animation: fadeInBg 0.2s ease; }
